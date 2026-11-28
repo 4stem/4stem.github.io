@@ -15,6 +15,11 @@ tags : [Φυσική]
 
 **Νοέμβριος**
 
+Ο Αλβέρτος, ο Μπέρναρντ και η Αρετή [alfavita](https://www.alfavita.gr/ekpaideysi/569546_o-albertos-o-mpernarnt-kai-i-areti)
+
+Albert, Bernhard ve Arete: Asal sayılar ve gelecek üzerine bir masal [biamag](https://bianet.org/yazi/albert-bernhard-ve-arete-asal-sayilar-ve-gelecek-uzerine-bir-masal-325834)
+
+
 Σε κάθε δράση υπάρχει πάντα μια ίση αντίδραση [parallaxi](https://parallaximag.gr/parallax-view/se-kathe-drasi-yparchei-panta-mia-isi-antidrasi)
 
 Τα μαθηματικά, η τεχνητή νοημοσύνη και το μέλλον [alfavita](https://www.alfavita.gr/ekpaideysi/568863_ta-mathimatika-i-tehniti-noimosyni-kai-mellon)
