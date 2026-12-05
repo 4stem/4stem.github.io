@@ -13,6 +13,13 @@ tags : [Φυσική]
 **2026**
 <hr style="width: 50%; height: 2px; background-color: gray; border: none;">
 
+**Δεκέμβριος**
+
+Kişisel bir tanrı olarak yapay zekâ [biamag](https://bianet.org/yazi/kisisel-bir-tanri-olarak-yapay-zeka-326041)
+
+Η Τεχνητή νοημοσύνη ως προσωπικός Θεός [vimatisko](https://vimatisko.gr/katigoria/epikairotita/p-petridis-i-texniti-noimosyni-os-prosopikos) [alfavita](https://www.alfavita.gr/ekpaideysi/570368_i-tehniti-noimosyni-san-prosopikos-theos)
+
+
 **Νοέμβριος**
 
 Ο Αλβέρτος, ο Μπέρναρντ και η Αρετή [alfavita](https://www.alfavita.gr/ekpaideysi/569546_o-albertos-o-mpernarnt-kai-i-areti)
