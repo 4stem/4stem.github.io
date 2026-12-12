@@ -15,7 +15,7 @@ tags : [Φυσική]
 
 **Δεκέμβριος**
 
-Metre ve Richter [biamag](https://bianet.org/yazi/metre-ve-richter-326278)
+Metre ve Richter - Birinci bölüm [biamag](https://bianet.org/yazi/metre-ve-richter-326278)
 
 
 Kişisel bir tanrı olarak yapay zekâ [biamag](https://bianet.org/yazi/kisisel-bir-tanri-olarak-yapay-zeka-326041)
