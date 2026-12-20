@@ -15,7 +15,17 @@ tags : [Φυσική]
 
 **Δεκέμβριος**
 
+
+Metre ve Richter - İkinci bölüm [biamag](https://bianet.org/yazi/metre-ve-richter-326457)
+
+
+Β.Α.Ν. μέτρον άριστον - Πρώτο μέρος [aegeanews](https://aegeanews.gr/news/dimosias-krisis/653502/van-metron-ariston/)
+
+
 Metre ve Richter - Birinci bölüm [biamag](https://bianet.org/yazi/metre-ve-richter-326278)
+
+
+Ποιος θα γράψει τα θέματα της τράπεζας; [esos](https://www.esos.gr/poios-tha-grapsei-ta-themata-tis-trapezas#comment-521632) [alfavita](https://www.alfavita.gr/ekpaideysi/572733_poios-tha-grapsei-ta-themata-tis-trapezas)
 
 
 Kişisel bir tanrı olarak yapay zekâ [biamag](https://bianet.org/yazi/kisisel-bir-tanri-olarak-yapay-zeka-326041)
