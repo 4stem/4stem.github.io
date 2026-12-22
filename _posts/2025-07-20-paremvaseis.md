@@ -15,6 +15,8 @@ tags : [Φυσική]
 
 **Δεκέμβριος**
 
+Β.Α.Ν. μέτρον άριστον - Δεύτερο μέρος [aegeanews](https://aegeanews.gr/news/dimosias-krisis/653509/van-metron-ariston-meros/)
+
 
 Metre ve Richter - İkinci bölüm [biamag](https://bianet.org/yazi/metre-ve-richter-326457)
 
