@@ -15,6 +15,14 @@ tags : [Φυσική]
 
 **Δεκέμβριος**
 
+
+
+Βιβλία στο κύμα [aegeanews](https://aegeanews.gr/news/thalassa-skafos/654385/vivlia-sto/)
+
+
+Dalgadaki kitaplar [biamag](https://bianet.org/yazi/dalgadaki-kitaplar-326642)
+
+
 Β.Α.Ν. μέτρον άριστον - Δεύτερο μέρος [aegeanews](https://aegeanews.gr/news/dimosias-krisis/653509/van-metron-ariston-meros/)
 
 
