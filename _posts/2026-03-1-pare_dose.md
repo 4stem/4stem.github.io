@@ -176,7 +176,7 @@ tags: [Εργαστήριο]
         height: 400px;
         margin: 30px 0;
         padding-bottom: 48px;
-        padding-left: 36px;
+        padding-left: 48px;
     }
 
     #physics-app-container .result-box {
@@ -311,15 +311,15 @@ tags: [Εργαστήριο]
 
     #physics-app-container .axis-label-x {
         bottom: 4px;
-        left: 50%;
+        left: calc(50% + 24px);
         transform: translateX(-50%);
         text-align: center;
     }
 
     #physics-app-container .axis-label-y {
-        top: 50%;
-        left: -10px;
-        transform: translateY(-50%) rotate(-90deg);
+        top: calc(50% - 24px);
+        left: 22px;
+        transform: translate(-50%, -50%) rotate(-90deg);
         transform-origin: center center;
         text-align: center;
     }
@@ -362,6 +362,7 @@ tags: [Εργαστήριο]
             height: 45px;
         }
     }
+    #physics-app-container sup { font-size: 0.75em; line-height: 0; }
 </style>
 
 <div id="physics-app-container">
@@ -408,20 +409,26 @@ tags: [Εργαστήριο]
         <!-- Βήμα 2 -->
         <div id="step2" class="step">
             <div class="form-group">
-                <label for="xLabel">Φυσικό μέγεθος άξονα X:</label>
-                <input type="text" id="xLabel" placeholder="π.χ. Χρόνος">
+                <label for="xLabel">Σύμβολο φυσικού μεγέθους άξονα X:</label>
+                <input type="text" id="xLabel" placeholder="π.χ. t">
             </div>
             <div class="form-group">
                 <label for="xUnit">Μονάδα μέτρησης άξονα X:</label>
-                <input type="text" id="xUnit" placeholder="π.χ. s  ή  10^25 Hz">
+                <input type="text" id="xUnit" placeholder="π.χ. s, m^2, 10^25 Hz">
             </div>
             <div class="form-group">
-                <label for="yLabel">Φυσικό μέγεθος άξονα Y:</label>
-                <input type="text" id="yLabel" placeholder="π.χ. Απόσταση">
+                <label for="yLabel">Σύμβολο φυσικού μεγέθους άξονα Y:</label>
+                <input type="text" id="yLabel" placeholder="π.χ. x">
             </div>
             <div class="form-group">
                 <label for="yUnit">Μονάδα μέτρησης άξονα Y:</label>
-                <input type="text" id="yUnit" placeholder="π.χ. m  ή  10^-3 kg">
+                <input type="text" id="yUnit" placeholder="π.χ. m, m/s^2, 10^-3 kg">
+            </div>
+            <div class="form-group">
+                <label style="display:flex; align-items:center; gap:10px; cursor:pointer;">
+                    <input type="checkbox" id="italicLabels" checked style="width:auto;">
+                    Πλάγια γραμματοσειρά για τα σύμβολα των φυσικών μεγεθών
+                </label>
             </div>
             <div class="button-group">
                 <button class="secondary" onclick="goToStep1()">← Πίσω</button>
@@ -435,9 +442,9 @@ tags: [Εργαστήριο]
             <div class="info-box">
                 <strong>💡 Συμβουλή:</strong> Για δυνάμεις του 10, χρησιμοποιήστε:
                 <code>1.6e-19</code> για 1.6×10⁻¹⁹<br>
-                <strong>📌 Σημείωση:</strong> Αν οι μονάδες σας περιέχουν δύναμη του 10 (π.χ. <code>10^25 Hz</code>),
-                εισάγετε εδώ <em>μόνο τον αριθμό μπροστά</em> (π.χ. <code>3.5</code> για 3.5×10²⁵ Hz).
-                Η δύναμη λαμβάνεται αυτόματα υπόψη στους υπολογισμούς.
+                <strong>📌 Σημείωση:</strong> Η δύναμη του 10 που έβαλες στη μονάδα (π.χ. <code>10^25 Hz</code>) προστίθεται αυτόματα.
+                Γράψε εδώ μόνο τον αριθμό που είναι μπροστά της, π.χ. <code>3.5</code> για 3.5×10²⁵ Hz.<br>
+                <strong>📐 Εκθέτες στις μονάδες.</strong> Γράψτε τους με το σύμβολο ^ (π.χ. <code>m^2</code> για τετραγωνικά μέτρα, <code>m/s^2</code> για την επιτάχυνση, <code>10^3 m^2</code> αν θέλετε και δύναμη του 10).
             </div>
             <div id="dataTable"></div>
             <div class="button-group">
@@ -558,8 +565,8 @@ tags: [Εργαστήριο]
 
     // Unicode superscript helper
     function superscript(n) {
-        const map = {'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','-':'⁻'};
-        return String(n).split('').map(function(c){ return map[c] !== undefined ? map[c] : c; }).join('');
+        // πραγματικός εκθέτης HTML (<sup>) με σωστό σύμβολο μείον, ώστε να φαίνεται ίδιος σε όλες τις γραμματοσειρές
+        return '<sup>' + String(n).replace('-', '\u2212') + '</sup>';
     }
 
     // Plain number without LaTeX (for result box)
@@ -590,21 +597,85 @@ tags: [Εργαστήριο]
         return unitStr;
     }
 
-    // Build LaTeX axis label, handling 10^N unit prefix
-    function buildAxisLabel(physLabel, unitStr, squared) {
-        const match = unitStr.trim().match(/^10\^(-?\d+)\s*(.*)/i);
-        let unitLatex;
-        if (match) {
-            const exp  = match[1];
-            const rest = match[2] ? `\\,\\text{${match[2]}}` : '';
-            unitLatex = `10^{${exp}}${rest}`;
-        } else {
-            unitLatex = `\\text{${unitStr}}`;
+
+
+    // Μονάδα για HTML (πίνακες) με unicode εκθέτες, υψωμένη στη δύναμη p
+    function unitHTML(unitStr, p) {
+        p = p || 1;
+        const m = unitStr.trim().match(/^10\^(-?\d+)\s*(.*)/i);
+        const parts = [];
+        let rest = unitStr;
+        if (m) {
+            parts.push('10' + superscript(parseInt(m[1]) * p));
+            rest = m[2] || '';
         }
-        const labelLatex = squared
-            ? `${physLabel}^2\\;(${unitLatex}^2)`
-            : `${physLabel}\\;(${unitLatex})`;
-        return `\\(${labelLatex}\\)`;
+        const u = plainUnit(rest, p);
+        if (u) parts.push(u);
+        return parts.join(' ');
+    }
+
+    // ── Πλάγια γραμματοσειρά για τα σύμβολα των φυσικών μεγεθών ──
+    let italicLabels = true;
+
+    // HTML (πίνακες, αποτελέσματα)
+    function fmtLabel(l) {
+        return italicLabels ? '<i>' + l + '</i>' : l;
+    }
+
+    // LaTeX (ετικέτες αξόνων)
+    function latexLabel(l) {
+        l = l.trim();
+        const single = Array.from(l).length === 1;
+        if (italicLabels) return single ? '\\mathit{' + l + '}' : '\\textit{' + l + '}';
+        return single ? '\\mathrm{' + l + '}' : '\\text{' + l + '}';
+    }
+
+    // ── Μονάδες με εκθέτες (π.χ. m^2, m/s^2, 10^3 m^2) ──
+    function isSimpleUnit(u) {
+        return /^([^\s\/·*^]+)(?:\^\(?(-?\d+)\)?)?$/.test(u.trim());
+    }
+
+    // LaTeX για μονάδα (χωρίς το 10^N) υψωμένη στη δύναμη p
+    function latexUnit(rest, p) {
+        rest = rest.trim();
+        if (!rest) return '';
+        const conv = s => s.replace(/([^\s\/·*^]+)(?:\^\(?(-?\d+)\)?)?/g,
+            (m, base, e) => '\\text{' + base + '}' + (e ? '^{' + e + '}' : ''))
+            .replace(/·|\*/g, '\\cdot ')
+            .replace(/\s+/g, '\\,');
+        if (p === 1) return conv(rest);
+        const m = rest.match(/^([^\s\/·*^]+)(?:\^\(?(-?\d+)\)?)?$/);
+        if (m) return '\\text{' + m[1] + '}^{' + ((m[2] ? parseInt(m[2]) : 1) * p) + '}';
+        return '\\left(' + conv(rest) + '\\right)^{' + p + '}';
+    }
+
+    // Απλό κείμενο με unicode εκθέτες για μονάδα υψωμένη στη δύναμη p
+    function plainUnit(rest, p) {
+        rest = rest.trim();
+        if (!rest) return '';
+        const conv = s => s.replace(/\^\(?(-?\d+)\)?/g, (m, e) => superscript(e));
+        if (p === 1) return conv(rest);
+        const m = rest.match(/^([^\s\/·*^]+)(?:\^\(?(-?\d+)\)?)?$/);
+        if (m) return m[1] + superscript((m[2] ? parseInt(m[2]) : 1) * p);
+        return '(' + conv(rest) + ')' + superscript(p);
+    }
+
+    // LaTeX ετικέτα άξονα, με υποστήριξη 10^N και εκθετών στις μονάδες
+    function buildAxisLabel(physLabel, unitStr, squared) {
+        const p = squared ? 2 : 1;
+        const match = unitStr.trim().match(/^10\^(-?\d+)\s*(.*)/i);
+        let parts = [];
+        let rest = unitStr;
+        if (match) {
+            parts.push('10^{' + (parseInt(match[1]) * p) + '}');
+            rest = match[2] || '';
+        }
+        const u = latexUnit(rest, p);
+        if (u) parts.push(u);
+        const unitLatex = parts.join('\\,');
+        const lab = latexLabel(physLabel);
+        const sym = squared ? lab + '^2' : lab;
+        return '\\(' + sym + '\\;(' + unitLatex + ')\\)';
     }
 
     // Smart tick: show plain numbers by dividing by order of magnitude
@@ -632,10 +703,18 @@ tags: [Εργαστήριο]
 
         const yEl = document.createElement('div');
         yEl.className = 'axis-label-html axis-label-y';
-        yEl.innerHTML = '↑ ' + yTex;
+        yEl.innerHTML = yTex + ' →';
         container.appendChild(yEl);
 
         if (window.MathJax) MathJax.typesetPromise([xEl, yEl]);
+    }
+
+    // Ανάγνωση αριθμού από πεδίο κειμένου. Δέχεται κόμμα ή τελεία, αρνητικά και επιστημονική γραφή.
+    // Επιστρέφει NaN αν το κείμενο δεν είναι καθαρός αριθμός.
+    function parseNumber(str) {
+        const t = String(str).trim().replace(/\u2212/g, '-').replace(',', '.');
+        if (!/^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/.test(t)) return NaN;
+        return Number(t);
     }
 
     function goToStep1() {
@@ -653,6 +732,7 @@ tags: [Εργαστήριο]
     }
 
     function goToStep3() {
+        italicLabels = document.getElementById('italicLabels').checked;
         xLabel = document.getElementById('xLabel').value;
         const xUnitRaw = document.getElementById('xUnit').value;
         yLabel = document.getElementById('yLabel').value;
@@ -676,13 +756,13 @@ tags: [Εργαστήριο]
 
     function createDataTable() {
         let tableHTML = '<table><thead><tr>';
-        tableHTML += `<th>${xLabel} (${xUnit})</th>`;
-        tableHTML += `<th>${yLabel} (${yUnit})</th>`;
+        tableHTML += `<th>${fmtLabel(xLabel)} (${unitHTML(xUnit)})</th>`;
+        tableHTML += `<th>${fmtLabel(yLabel)} (${unitHTML(yUnit)})</th>`;
         tableHTML += '</tr></thead><tbody>';
         for (let i = 0; i < numPairs; i++) {
             tableHTML += '<tr>';
-            tableHTML += `<td><input type="number" step="any" id="x${i}" placeholder="π.χ. 1.6e-19"></td>`;
-            tableHTML += `<td><input type="number" step="any" id="y${i}" placeholder="Τιμή Y"></td>`;
+            tableHTML += `<td><input type="text" id="x${i}" placeholder="π.χ. 1.6e-19"></td>`;
+            tableHTML += `<td><input type="text" id="y${i}" placeholder="Τιμή Y"></td>`;
             tableHTML += '</tr>';
         }
         tableHTML += '</tbody></table>';
@@ -694,8 +774,8 @@ tags: [Εργαστήριο]
         const xMult = Math.pow(10, xPowerOf10);
         const yMult = Math.pow(10, yPowerOf10);
         for (let i = 0; i < numPairs; i++) {
-            const xRaw = parseFloat(document.getElementById(`x${i}`).value);
-            const yRaw = parseFloat(document.getElementById(`y${i}`).value);
+            const xRaw = parseNumber(document.getElementById(`x${i}`).value);
+            const yRaw = parseNumber(document.getElementById(`y${i}`).value);
             if (isNaN(xRaw) || isNaN(yRaw)) {
                 alert('Παρακαλώ συμπληρώστε όλες τις τιμές');
                 return;
@@ -708,8 +788,8 @@ tags: [Εργαστήριο]
 
     function createVerificationTable() {
         let tableHTML = '<table><thead><tr>';
-        tableHTML += `<th>${xLabel} (${xUnit})</th>`;
-        tableHTML += `<th>${yLabel} (${yUnit})</th>`;
+        tableHTML += `<th>${fmtLabel(xLabel)} (${unitHTML(xUnit)})</th>`;
+        tableHTML += `<th>${fmtLabel(yLabel)} (${unitHTML(yUnit)})</th>`;
         tableHTML += '</tr></thead><tbody>';
         dataPoints.forEach(point => {
             tableHTML += `<tr><td>${formatScientific(point.x)}</td><td>${formatScientific(point.y)}</td></tr>`;
@@ -729,8 +809,8 @@ tags: [Εργαστήριο]
         if (chart) chart.destroy();
         const allX = dataPoints.map(p => p.x);
         const allY = dataPoints.map(p => p.y);
-        const expX = bestDisplayExp(allX);
-        const expY = bestDisplayExp(allY);
+        const expX = xPowerOf10;
+        const expY = yPowerOf10;
         chart = new Chart(ctx, {
             type: 'scatter',
             data: {
@@ -772,9 +852,9 @@ tags: [Εργαστήριο]
 
     function createSquaredDataTable() {
         let tableHTML = '<table><thead><tr>';
-        tableHTML += `<th>${xLabel} (${xUnit})</th>`;
-        tableHTML += `<th>${xLabel}² (${xUnit}²)</th>`;
-        tableHTML += `<th>${yLabel} (${yUnit})</th>`;
+        tableHTML += `<th>${fmtLabel(xLabel)} (${unitHTML(xUnit)})</th>`;
+        tableHTML += `<th>${fmtLabel(xLabel)}² (${unitHTML(xUnit, 2)})</th>`;
+        tableHTML += `<th>${fmtLabel(yLabel)} (${unitHTML(yUnit)})</th>`;
         tableHTML += '</tr></thead><tbody>';
         dataPoints.forEach(point => {
             const x2 = point.x * point.x;
@@ -800,8 +880,8 @@ tags: [Εργαστήριο]
         const squaredPoints = dataPoints.map(p => ({ x: p.x * p.x, y: p.y }));
         const allX2 = squaredPoints.map(p => p.x);
         const allY  = squaredPoints.map(p => p.y);
-        const expX2 = bestDisplayExp(allX2);
-        const expY  = bestDisplayExp(allY);
+        const expX2 = 2 * xPowerOf10;
+        const expY  = yPowerOf10;
         squaredChart = new Chart(ctx, {
             type: 'scatter',
             data: {
@@ -860,8 +940,8 @@ tags: [Εργαστήριο]
         if (finalChart) finalChart.destroy();
         const allX = points.map(p => p.x);
         const allY = points.map(p => p.y);
-        const expX = bestDisplayExp(allX);
-        const expY = bestDisplayExp(allY);
+        const expX = (isSquared ? 2 : 1) * xPowerOf10;
+        const expY = yPowerOf10;
         finalChart = new Chart(ctx, {
             type: 'scatter',
             data: {
@@ -902,17 +982,20 @@ tags: [Εργαστήριο]
             buildAxisLabel(yLabel, yUnit, false));
 
         // Result box: use base units (no 10^N) since slope already computed with real values
-        const yUnitBase  = baseUnit(yUnit);
-        const xUnitBase  = isSquared ? baseUnit(xUnit) + '²' : baseUnit(xUnit);
+        const yRest      = baseUnit(yUnit);
+        const xRest      = baseUnit(xUnit);
+        const yUnitBase  = plainUnit(yRest, 1);
+        let   xUnitBase  = plainUnit(xRest, isSquared ? 2 : 1);
+        if (xUnitBase && !isSimpleUnit(xRest) && !isSquared) xUnitBase = '(' + xUnitBase + ')';
         const slopeSign  = intercept < 0 ? '-' : '+';
-        const xSym       = isSquared ? `${xLabel}²` : xLabel;
+        const xSym       = isSquared ? `${fmtLabel(xLabel)}²` : fmtLabel(xLabel);
         const slopeUnits = xUnitBase ? `${yUnitBase} / ${xUnitBase}` : yUnitBase;
 
         document.getElementById('slopeResult').innerHTML = `
             <h3>📈 Αποτελέσματα Γραμμικής Προσαρμογής</h3>
             <p><strong>Κλίση (Εφαπτομένη):</strong> ${formatPlain(slope)} ${slopeUnits}</p>
             <p><strong>Σταθερά (y-intercept):</strong> ${formatPlain(intercept)} ${yUnitBase}</p>
-            <p><strong>Εξίσωση Ευθείας:</strong> ${yLabel} = ${formatPlain(slope)} · ${xSym} ${slopeSign} ${formatPlain(Math.abs(intercept))}</p>
+            <p><strong>Εξίσωση Ευθείας:</strong> ${fmtLabel(yLabel)} = ${formatPlain(slope)} · ${xSym} ${slopeSign} ${formatPlain(Math.abs(intercept))}</p>
         `;
         if (window.MathJax) MathJax.typesetPromise();
     }
