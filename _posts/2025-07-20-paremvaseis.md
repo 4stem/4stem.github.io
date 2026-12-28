@@ -17,7 +17,7 @@ tags : [Φυσική]
 
 
 
-Βιβλία στο κύμα [aegeanews](https://aegeanews.gr/news/thalassa-skafos/654385/vivlia-sto/)
+Βιβλία στο κύμα [aegeanews](https://aegeanews.gr/news/thalassa-skafos/654385/vivlia-sto/) [vimatisko](https://vimatisko.gr/katigoria/epikairotita/p-petridis-vivlia-sto-kyma---gi-ayto-aksizei)
 
 
 Dalgadaki kitaplar [biamag](https://bianet.org/yazi/dalgadaki-kitaplar-326642)
