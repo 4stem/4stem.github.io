@@ -15,6 +15,7 @@ tags : [Φυσική]
 
 **Δεκέμβριος**
 
+Ωδή στο Λάθος [alfavita](https://www.alfavita.gr/koinonia/573727_odi-sto-lathos)
 
 
 Βιβλία στο κύμα [aegeanews](https://aegeanews.gr/news/thalassa-skafos/654385/vivlia-sto/) [vimatisko](https://vimatisko.gr/katigoria/epikairotita/p-petridis-vivlia-sto-kyma---gi-ayto-aksizei)
