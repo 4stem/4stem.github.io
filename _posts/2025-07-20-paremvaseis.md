@@ -42,7 +42,7 @@ Metre ve Richter - Birinci bölüm [biamag](https://bianet.org/yazi/metre-ve-ric
 Kişisel bir tanrı olarak yapay zekâ [biamag](https://bianet.org/yazi/kisisel-bir-tanri-olarak-yapay-zeka-326041)
 
 
-Η Τεχνητή νοημοσύνη ως προσωπικός Θεός [vimatisko](https://vimatisko.gr/katigoria/epikairotita/p-petridis-i-texniti-noimosyni-os-prosopikos) [alfavita](https://www.alfavita.gr/ekpaideysi/570368_i-tehniti-noimosyni-san-prosopikos-theos)
+Η Τεχνητή νοημοσύνη ως προσωπικός Θεός [vimatisko](https://vimatisko.gr/katigoria/epikairotita/p-petridis-i-texniti-noimosyni-os-prosopikos) [alfavita](https://www.alfavita.gr/ekpaideysi/570368_i-tehniti-noimosyni-san-prosopikos-theos) [parallaxi](https://parallaximag.gr/parallax-view/i-techniti-noimosyni-san-prosopikos-theos)
 
 
 **Νοέμβριος**
