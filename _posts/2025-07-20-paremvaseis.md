@@ -10,13 +10,25 @@ tags : [Φυσική]
 
 
 <hr style="width: 50%; height: 2px; background-color: gray; border: none;">
-**2026**
+**2027**
 <hr style="width: 50%; height: 2px; background-color: gray; border: none;">
 
-**Δεκέμβριος**
+
+
+**Ιανουάριος**
 
 
 Hataya övgü [biamag](https://bianet.org/yazi/hataya-ovgu-326839)
+
+
+
+<hr style="width: 50%; height: 2px; background-color: gray; border: none;">
+**2027**
+<hr style="width: 50%; height: 2px; background-color: gray; border: none;">
+
+
+**Δεκέμβριος**
+
 
 
 Ωδή στο Λάθος [alfavita](https://www.alfavita.gr/koinonia/573727_odi-sto-lathos)
