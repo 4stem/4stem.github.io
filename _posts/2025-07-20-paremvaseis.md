@@ -9,11 +9,6 @@ tags : [Φυσική]
 
 
 
-<hr style="width: 50%; height: 2px; background-color: gray; border: none;">
-**2027**
-<hr style="width: 50%; height: 2px; background-color: gray; border: none;">
-
-
 
 **Ιανουάριος**
 
@@ -23,7 +18,7 @@ Hataya övgü [biamag](https://bianet.org/yazi/hataya-ovgu-326839)
 
 
 <hr style="width: 50%; height: 2px; background-color: gray; border: none;">
-**2027**
+**2026**
 <hr style="width: 50%; height: 2px; background-color: gray; border: none;">
 
 
